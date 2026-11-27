@@ -1,0 +1,107 @@
+{
+	"name": "Followproof: shortlist a creator, then read the list",
+	"nodes": [
+		{
+			"parameters": {},
+			"id": "manual",
+			"name": "Manual Trigger",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "list",
+				"operation": "create_list",
+				"create_list__name": "Spring campaign shortlist"
+			},
+			"id": "create",
+			"name": "Create list",
+			"type": "n8n-nodes-followproof.followproof",
+			"typeVersion": 1,
+			"position": [240, 0],
+			"credentials": {
+				"followproofOAuth2Api": {
+					"id": "",
+					"name": "Followproof account"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"resource": "list",
+				"operation": "add_to_list",
+				"add_to_list__listId": "={{ $json.id }}",
+				"add_to_list__platform": "instagram",
+				"add_to_list__handle": "natgeo",
+				"options_add_to_list": {
+					"note": "Check rates before outreach"
+				}
+			},
+			"id": "add",
+			"name": "Add creator",
+			"type": "n8n-nodes-followproof.followproof",
+			"typeVersion": 1,
+			"position": [480, 0],
+			"credentials": {
+				"followproofOAuth2Api": {
+					"id": "",
+					"name": "Followproof account"
+				}
+			}
+		},
+		{
+			"parameters": {
+				"resource": "list",
+				"operation": "get_list",
+				"get_list__listId": "={{ $('Create list').item.json.id }}"
+			},
+			"id": "get",
+			"name": "Get list",
+			"type": "n8n-nodes-followproof.followproof",
+			"typeVersion": 1,
+			"position": [720, 0],
+			"credentials": {
+				"followproofOAuth2Api": {
+					"id": "",
+					"name": "Followproof account"
+				}
+			}
+		}
+	],
+	"connections": {
+		"Manual Trigger": {
+			"main": [
+				[
+					{
+						"node": "Create list",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Create list": {
+			"main": [
+				[
+					{
+						"node": "Add creator",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Add creator": {
+			"main": [
+				[
+					{
+						"node": "Get list",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
+}

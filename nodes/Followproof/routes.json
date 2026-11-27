@@ -1,0 +1,42 @@
+{
+	"get_account": {
+		"method": "GET",
+		"path": "/v1/account"
+	},
+	"check_creator": {
+		"method": "POST",
+		"path": "/v1/checks"
+	},
+	"get_creator_report": {
+		"method": "GET",
+		"path": "/v1/creators/:platform/:handle"
+	},
+	"compare_creators": {
+		"method": "POST",
+		"path": "/v1/comparisons"
+	},
+	"search_creators": {
+		"method": "POST",
+		"path": "/v1/searches"
+	},
+	"list_lists": {
+		"method": "GET",
+		"path": "/v1/lists"
+	},
+	"create_list": {
+		"method": "POST",
+		"path": "/v1/lists"
+	},
+	"get_list": {
+		"method": "GET",
+		"path": "/v1/lists/:listId"
+	},
+	"add_to_list": {
+		"method": "POST",
+		"path": "/v1/lists/:listId/items"
+	},
+	"remove_from_list": {
+		"method": "DELETE",
+		"path": "/v1/lists/:listId/items/:platform/:handle"
+	}
+}

@@ -1,0 +1,68 @@
+{
+	"name": "n8n-nodes-followproof",
+	"version": "1.0.0",
+	"description": "Influencer audit and vetting in n8n: check audience quality and engagement rate for Instagram, TikTok and YouTube creators, compare creators, find new ones by niche and manage shortlists with the Followproof REST API.",
+	"license": "MIT",
+	"homepage": "https://followproof.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"followproof",
+		"influencer-audit",
+		"influencer-vetting",
+		"influencer-marketing",
+		"audience-quality",
+		"engagement-rate",
+		"creator-due-diligence",
+		"oauth",
+		"automation"
+	],
+	"author": {
+		"name": "Followproof",
+		"url": "https://followproof.com",
+		"email": "support@followproof.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/followproof/n8n-nodes-followproof.git"
+	},
+	"bugs": {
+		"url": "https://github.com/followproof/n8n-nodes-followproof/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint && eslint . --max-warnings=0",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test tests/*.test.cjs",
+		"prepublishOnly": "npm test && npm run review",
+		"format": "prettier --write .",
+		"format:check": "prettier --check .",
+		"review": "npm run format:check && npm run lint && node scripts/review.mjs"
+	},
+	"files": [
+		"dist",
+		"examples"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/FollowproofOAuth2Api.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Followproof/Followproof.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "0.51.4",
+		"typescript": "5.9.2",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"@types/node": "22.19.15",
+		"@n8n/scan-community-package": "0.38.0"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

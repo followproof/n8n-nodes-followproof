@@ -1,0 +1,297 @@
+[
+	{
+		"name": "add_to_list",
+		"title": "Add a creator to a list",
+		"description": "Saves a creator to a list, with an optional note. Does not use a check or report.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"listId": {
+					"type": "string",
+					"description": "List ID from Get Many lists"
+				},
+				"platform": {
+					"type": "string",
+					"enum": ["instagram", "tiktok", "youtube"],
+					"description": "instagram, tiktok or youtube"
+				},
+				"handle": {
+					"type": "string",
+					"description": "Username or profile URL, e.g. @nasa or https://www.tiktok.com/@nasa"
+				},
+				"note": {
+					"type": "string",
+					"description": "Optional note, up to 300 characters"
+				}
+			},
+			"required": ["listId", "platform", "handle"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Add a creator to a list",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "check_creator",
+		"title": "Quick audience check",
+		"description": "Quick check of one creator: audience quality score and grade with its signals, engagement rate against accounts of the same size, posting cadence, estimated sponsored-post rate and earnings. Uses one quick check.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"platform": {
+					"type": "string",
+					"enum": ["instagram", "tiktok", "youtube"],
+					"description": "instagram, tiktok or youtube"
+				},
+				"handle": {
+					"type": "string",
+					"description": "Username or profile URL, e.g. @nasa or https://www.tiktok.com/@nasa"
+				}
+			},
+			"required": ["platform", "handle"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Quick audience check",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "compare_creators",
+		"title": "Compare creators",
+		"description": "Side-by-side summary of 2 or more creators (Free 2, Starter and Pro 4): score, grade, engagement rate, posts per week, estimated rates, sponsored posts.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"creators": {
+					"type": "array",
+					"minItems": 2,
+					"maxItems": 4,
+					"items": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": ["platform", "handle"],
+						"properties": {
+							"platform": {
+								"type": "string",
+								"enum": ["instagram", "tiktok", "youtube"],
+								"description": "instagram, tiktok or youtube"
+							},
+							"handle": {
+								"type": "string",
+								"description": "Username or profile URL, e.g. @nasa or https://www.tiktok.com/@nasa"
+							}
+						}
+					},
+					"description": "JSON list of creators, each {\"platform\", \"handle\"}"
+				}
+			},
+			"required": ["creators"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Compare creators",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "create_list",
+		"title": "Create a list",
+		"description": "Creates a new saved list, such as a shortlist for a campaign.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"name": {
+					"type": "string",
+					"description": "List name"
+				}
+			},
+			"required": ["name"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Create a list",
+			"readOnlyHint": false,
+			"destructiveHint": false,
+			"idempotentHint": false,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_account",
+		"title": "Get account and usage",
+		"description": "The connected Followproof account: plan, what is used and left, compare and list limits, and the upgrade link.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get account and usage",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "get_creator_report",
+		"title": "Full creator report",
+		"description": "Full report on one creator: every quality signal, engagement against same-size accounts and peers, cadence, sponsored posts found, rate and earnings estimates. Counts once per creator against the plan's reports.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"platform": {
+					"type": "string",
+					"enum": ["instagram", "tiktok", "youtube"],
+					"description": "instagram, tiktok or youtube"
+				},
+				"handle": {
+					"type": "string",
+					"description": "Username or profile URL, e.g. @nasa or https://www.tiktok.com/@nasa"
+				},
+				"refresh": {
+					"type": "boolean",
+					"description": "Paid plans: fetch fresh data if the cached copy is over a day old"
+				}
+			},
+			"required": ["platform", "handle"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Full creator report",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	},
+	{
+		"name": "get_list",
+		"title": "Get a list",
+		"description": "The creators in one saved list, with notes and the latest score, followers and engagement for each.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"listId": {
+					"type": "string",
+					"description": "List ID from Get Many lists"
+				}
+			},
+			"required": ["listId"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Get a list",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "list_lists",
+		"title": "List saved lists",
+		"description": "Your saved creator lists with item counts.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {},
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "List saved lists",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "remove_from_list",
+		"title": "Remove a creator from a list",
+		"description": "Removes a creator from a list.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"listId": {
+					"type": "string",
+					"description": "List ID from Get Many lists"
+				},
+				"platform": {
+					"type": "string",
+					"enum": ["instagram", "tiktok", "youtube"],
+					"description": "instagram, tiktok or youtube"
+				},
+				"handle": {
+					"type": "string",
+					"description": "Username or profile URL, e.g. @nasa or https://www.tiktok.com/@nasa"
+				}
+			},
+			"required": ["listId", "platform", "handle"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Remove a creator from a list",
+			"readOnlyHint": false,
+			"destructiveHint": true,
+			"idempotentHint": false,
+			"openWorldHint": false
+		}
+	},
+	{
+		"name": "search_creators",
+		"title": "Search creators",
+		"description": "Finds creators by niche or keyword, on chosen platforms, within a follower range and optionally a country. Uses one search.",
+		"inputSchema": {
+			"type": "object",
+			"properties": {
+				"q": {
+					"type": "string",
+					"description": "Niche or keyword"
+				},
+				"platforms": {
+					"type": "array",
+					"items": {
+						"type": "string",
+						"enum": ["instagram", "tiktok", "youtube"],
+						"description": "instagram, tiktok or youtube"
+					},
+					"description": "Default: all three"
+				},
+				"min": {
+					"type": "integer",
+					"minimum": 0,
+					"description": "Minimum followers"
+				},
+				"max": {
+					"type": "integer",
+					"minimum": 0,
+					"description": "Maximum followers"
+				},
+				"country": {
+					"type": "string",
+					"description": "Two-letter country code, e.g. US, GB, DE"
+				}
+			},
+			"required": ["q"],
+			"additionalProperties": false
+		},
+		"annotations": {
+			"title": "Search creators",
+			"readOnlyHint": true,
+			"destructiveHint": false,
+			"idempotentHint": true,
+			"openWorldHint": true
+		}
+	}
+]
